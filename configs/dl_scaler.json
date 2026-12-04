@@ -1,0 +1,38 @@
+{
+  "description": "Per-coordinate StandardScaler statistics fitted on hagrid_dl_dataset.json matching Cells 1, 3, 5, 7, 9, 13 of notebooks/original_training_eval.ipynb",
+  "applies_to_models": [
+    "lstm_2_model.keras",
+    "vit_model.keras",
+    "cnn_lstm_2_model.keras",
+    "cnn_transformer_2_model.keras"
+  ],
+  "provenance": {
+    "dataset_filename": "hagrid_dl_dataset.json",
+    "dataset_sha256": "22e381ddbc1d013f1aa3f882d990b6d6e0612b397b229baa9f9d99573c2aabdc",
+    "dataset_size_bytes": 1860410155,
+    "num_records": 743220,
+    "landmarks_per_record": 21,
+    "num_coordinate_vectors": 15607620,
+    "coordinate_ordering": [
+      "x",
+      "y"
+    ],
+    "input_dtype": "float64",
+    "scaler_implementation": "sklearn.preprocessing.StandardScaler (default with_mean=True, with_std=True)",
+    "fitting_scope": "Full hagrid_dl_dataset.json reshaped to (N * 21, 2) prior to 80/20 stratified train_test_split",
+    "fitting_note": "Original notebook fitted StandardScaler across hagrid_dl_dataset.json prior to train/validation splitting and did not serialize the scaler object. Newly trained models via scripts/train.py fit a fresh scaler exclusively on X_train."
+  },
+  "mean": [
+    0.4625504881134013,
+    0.49945037281836374
+  ],
+  "scale": [
+    0.17645609761533698,
+    0.16157863456018046
+  ],
+  "var": [
+    0.031136754385633337,
+    0.02610765514633234
+  ],
+  "n_samples_seen": 15607620
+}

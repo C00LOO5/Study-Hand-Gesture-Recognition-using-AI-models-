@@ -1,0 +1,172 @@
+Detailed Performance Reports:
+
+Classification Report for CNN:
+                 precision    recall  f1-score   support
+
+           call       0.99      0.97      0.98      4494
+        dislike       0.96      0.99      0.98      4489
+           fist       0.98      0.98      0.98      4481
+           four       0.99      0.99      0.99      4527
+       grabbing       0.99      0.97      0.98      4359
+           grip       0.98      0.98      0.98      4191
+     hand_heart       0.98      0.93      0.96      4501
+    hand_heart2       0.90      0.92      0.91      2705
+           holy       0.84      0.95      0.89      2979
+           like       0.95      0.99      0.97      4446
+  little_finger       0.99      0.99      0.99      4404
+  middle_finger       0.99      0.98      0.99      4350
+           mute       0.94      0.97      0.95      4542
+     no_gesture       0.96      0.96      0.96     11037
+             ok       0.98      1.00      0.99      4527
+            one       0.96      0.95      0.95      4477
+           palm       0.97      0.98      0.98      4565
+          peace       0.99      0.98      0.98      4521
+ peace_inverted       0.99      0.98      0.99      4560
+          point       0.91      0.97      0.94      4047
+           rock       0.99      0.99      0.99      4533
+           stop       0.97      0.97      0.97      4539
+  stop_inverted       0.97      0.99      0.98      4457
+   take_picture       0.99      0.90      0.94      3714
+          three       0.99      0.98      0.99      4520
+         three2       1.00      0.99      0.99      4596
+         three3       1.00      0.99      0.99      4478
+      three_gun       0.99      1.00      0.99      4439
+    thumb_index       0.60      0.94      0.73      4540
+   thumb_index2       0.86      0.35      0.50      4577
+        timeout       0.90      0.76      0.82      2455
+         two_up       0.99      0.99      0.99      4530
+two_up_inverted       0.98      0.98      0.98      4510
+          xsign       0.93      0.95      0.94      2932
+
+       accuracy                           0.95    151022
+      macro avg       0.95      0.95      0.95    151022
+   weighted avg       0.96      0.95      0.95    151022
+
+
+Classification Report for LSTM:
+                 precision    recall  f1-score   support
+
+           call       0.99      0.99      0.99      4494
+        dislike       0.98      0.99      0.99      4489
+           fist       0.98      0.99      0.98      4481
+           four       0.99      0.99      0.99      4527
+       grabbing       0.98      0.99      0.98      4359
+           grip       0.99      0.99      0.99      4191
+     hand_heart       1.00      0.96      0.98      4501
+    hand_heart2       0.91      0.95      0.93      2705
+           holy       0.90      0.96      0.93      2979
+           like       0.98      0.99      0.99      4446
+  little_finger       0.99      0.99      0.99      4404
+  middle_finger       0.99      0.99      0.99      4350
+           mute       0.97      0.97      0.97      4542
+     no_gesture       0.98      0.97      0.97     11037
+             ok       0.99      1.00      0.99      4527
+            one       0.98      0.96      0.97      4477
+           palm       0.99      0.98      0.99      4565
+          peace       0.99      0.98      0.99      4521
+ peace_inverted       0.99      0.98      0.99      4560
+          point       0.96      0.97      0.96      4047
+           rock       0.99      0.99      0.99      4533
+           stop       0.98      0.98      0.98      4539
+  stop_inverted       0.97      0.99      0.98      4457
+   take_picture       0.98      0.93      0.95      3714
+          three       1.00      0.98      0.99      4520
+         three2       1.00      1.00      1.00      4596
+         three3       1.00      0.99      0.99      4478
+      three_gun       0.99      1.00      1.00      4439
+    thumb_index       0.67      0.91      0.77      4540
+   thumb_index2       0.86      0.52      0.65      4577
+        timeout       0.89      0.86      0.88      2455
+         two_up       0.99      0.99      0.99      4530
+two_up_inverted       0.97      0.98      0.98      4510
+          xsign       0.94      0.97      0.95      2932
+
+       accuracy                           0.96    151022
+      macro avg       0.96      0.96      0.96    151022
+   weighted avg       0.97      0.96      0.96    151022
+
+
+Classification Report for Custom CNN-LSTM:
+                 precision    recall  f1-score   support
+
+           call       0.99      0.98      0.99      4494
+        dislike       0.99      0.99      0.99      4489
+           fist       0.98      0.99      0.99      4481
+           four       0.99      1.00      0.99      4527
+       grabbing       0.99      0.99      0.99      4359
+           grip       0.99      0.99      0.99      4191
+     hand_heart       0.99      0.97      0.98      4501
+    hand_heart2       0.91      0.96      0.94      2705
+           holy       0.90      0.97      0.93      2979
+           like       0.99      0.99      0.99      4446
+  little_finger       0.99      0.99      0.99      4404
+  middle_finger       0.99      0.99      0.99      4350
+           mute       0.98      0.98      0.98      4542
+     no_gesture       0.97      0.98      0.98     11037
+             ok       1.00      1.00      1.00      4527
+            one       0.98      0.97      0.98      4477
+           palm       0.99      0.99      0.99      4565
+          peace       0.99      0.98      0.99      4521
+ peace_inverted       0.99      0.99      0.99      4560
+          point       0.97      0.97      0.97      4047
+           rock       0.99      0.99      0.99      4533
+           stop       0.97      0.99      0.98      4539
+  stop_inverted       0.97      0.99      0.98      4457
+   take_picture       0.98      0.93      0.96      3714
+          three       1.00      0.99      0.99      4520
+         three2       1.00      1.00      1.00      4596
+         three3       0.99      0.99      0.99      4478
+      three_gun       0.99      1.00      1.00      4439
+    thumb_index       0.62      0.95      0.75      4540
+   thumb_index2       0.88      0.40      0.55      4577
+        timeout       0.93      0.85      0.89      2455
+         two_up       0.99      0.99      0.99      4530
+two_up_inverted       0.99      0.98      0.99      4510
+          xsign       0.96      0.96      0.96      2932
+
+       accuracy                           0.96    151022
+      macro avg       0.97      0.96      0.96    151022
+   weighted avg       0.97      0.96      0.96    151022
+
+
+Classification Report for Enhanced CNN-Transformer:
+                 precision    recall  f1-score   support
+
+           call       0.99      0.99      0.99      4494
+        dislike       0.98      0.99      0.99      4489
+           fist       0.99      0.99      0.99      4481
+           four       0.99      0.99      0.99      4527
+       grabbing       0.99      0.99      0.99      4359
+           grip       0.99      0.99      0.99      4191
+     hand_heart       0.98      0.97      0.98      4501
+    hand_heart2       0.94      0.96      0.95      2705
+           holy       0.91      0.97      0.94      2979
+           like       0.99      0.99      0.99      4446
+  little_finger       0.99      0.99      0.99      4404
+  middle_finger       0.99      0.99      0.99      4350
+           mute       0.98      0.98      0.98      4542
+     no_gesture       0.98      0.98      0.98     11037
+             ok       0.99      1.00      1.00      4527
+            one       0.97      0.97      0.97      4477
+           palm       0.99      0.99      0.99      4565
+          peace       0.99      0.99      0.99      4521
+ peace_inverted       1.00      0.99      0.99      4560
+          point       0.97      0.98      0.97      4047
+           rock       0.99      0.99      0.99      4533
+           stop       0.99      0.99      0.99      4539
+  stop_inverted       0.98      0.99      0.99      4457
+   take_picture       0.98      0.94      0.96      3714
+          three       0.99      0.99      0.99      4520
+         three2       1.00      1.00      1.00      4596
+         three3       1.00      0.99      0.99      4478
+      three_gun       0.99      1.00      1.00      4439
+    thumb_index       0.65      0.94      0.76      4540
+   thumb_index2       0.89      0.47      0.61      4577
+        timeout       0.92      0.89      0.91      2455
+         two_up       0.99      0.99      0.99      4530
+two_up_inverted       0.99      0.99      0.99      4510
+          xsign       0.95      0.97      0.96      2932
+
+       accuracy                           0.97    151022
+      macro avg       0.97      0.97      0.96    151022
+   weighted avg       0.97      0.97      0.97    151022

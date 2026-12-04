@@ -1,0 +1,82 @@
+# Environment & local configuration
+.env
+.env.local
+venv/
+.venv/
+.venv*/
+env/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+src/*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# IDE & OS metadata
+.vs/
+.vscode/
+.idea/
+*.suo
+*.sqlite
+Thumbs.db
+.DS_Store
+
+# External datasets & raw/extracted data (keep data/README.md and synthetic data/sample/ tracked)
+data/*
+!data/README.md
+!data/sample/
+!data/sample/**
+datasets/
+hagrid_*.csv
+hagrid_*.json
+test.csv
+test.json
+*_landmarks.csv
+combined_landmarks*.csv
+preprocessed_data*.csv
+gesture_data.csv
+
+# Private academic documents, signed certificates, thesis drafts, and presentations
+*.pdf
+*.docx
+*.doc
+*.pptx
+*.ppt
+*.dotx
+docs/thesis/
+docs/presentations/
+
+# Newly generated run outputs (keep .gitkeep; historical baselines under results/historical/ stay tracked)
+results/runs/*
+!results/runs/.gitkeep
+
+# Archives & heavy binary artifacts
+*.rar
+*.zip
+*.7z
+*.pt
+*.pth
+*.h5
+*.hdf5
+*.onnx
+*.safetensors
+*.ckpt
+*.npz
+*.npy
+*.tmp
+*.partial
+
+# Model weights
+# NOTE: The 4 final .keras models, label_encoder.pkl, and scaler.pkl in models/
+# are already tracked for out-of-the-box inference. These rules prevent
+# accidentally committing untracked/legacy weights (e.g., knn_model.pkl, svm_model.pkl).
+*.pkl
+*.keras
+*.joblib

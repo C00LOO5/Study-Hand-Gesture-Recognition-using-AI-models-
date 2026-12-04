@@ -1,0 +1,42 @@
+[
+  {
+    "model": "CNN-Transformer",
+    "accuracy": 0.9634,
+    "precision": 0.966,
+    "recall": 0.9634,
+    "f1_score": 0.9624,
+    "eval_time_sec": 3.6048
+  },
+  {
+    "model": "LSTM",
+    "accuracy": 0.962,
+    "precision": 0.9675,
+    "recall": 0.962,
+    "f1_score": 0.9597,
+    "eval_time_sec": 2.5551
+  },
+  {
+    "model": "CNN-LSTM",
+    "accuracy": 0.9566,
+    "precision": 0.9599,
+    "recall": 0.9566,
+    "f1_score": 0.9551,
+    "eval_time_sec": 2.7021
+  },
+  {
+    "model": "ViT",
+    "accuracy": 0.932,
+    "precision": 0.9343,
+    "recall": 0.932,
+    "f1_score": 0.9296,
+    "eval_time_sec": 8.2201
+  },
+  {
+    "model": "3D-CNN",
+    "accuracy": 0.9238,
+    "precision": 0.9284,
+    "recall": 0.9238,
+    "f1_score": 0.9212,
+    "eval_time_sec": 2.2856
+  }
+]

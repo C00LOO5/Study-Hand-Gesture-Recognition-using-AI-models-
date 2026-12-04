@@ -1,0 +1,70 @@
+dataset:
+  dl_train_file: hagrid_dl_dataset.json
+  dl_test_file: test.json
+  ml_train_file: hagrid_ml_dataset.csv
+  ml_test_file: test.csv
+  sample_dl_file: sample_dl.json
+  sample_ml_file: sample_ml.csv
+
+split:
+  test_size: 0.2
+  random_state: 42
+  stratify: true
+
+training:
+  epochs: 50
+  batch_size: 32
+  optimizer: adam
+  loss: categorical_crossentropy
+  metrics:
+    - accuracy
+  early_stopping:
+    monitor: val_loss
+    patience: 5
+    restore_best_weights: true
+
+evaluation:
+  batch_size: 32
+  top_n_misclassified: 5
+
+architectures:
+  l2_reg: 0.01
+  dropout: 0.3
+  cnn_2:
+    conv1_filters: 64
+    conv2_filters: 128
+    kernel_size: 3
+    pool_size: 2
+    dense_units: 128
+  lstm_2:
+    lstm1_units: 128
+    lstm2_units: 64
+    dense_units: 128
+  cnn_lstm_2:
+    conv1_filters: 64
+    conv2_filters: 128
+    kernel_size: 3
+    pool_size: 2
+    lstm_units: 64
+    dense_units: 128
+  cnn_transformer_2:
+    conv1_filters: 64
+    conv2_filters: 128
+    kernel_size: 3
+    pool_size: 2
+    head_size: 64
+    num_heads: 4
+    ff_dim: 128
+    transformer_dropout: 0.1
+    dense_units: 128
+  "3d_cnn":
+    conv1_filters: 64
+    conv2_filters: 128
+    kernel_size: [2, 2, 2]
+    pool_size: [1, 1, 1]
+    dense_units: 128
+  vit:
+    embed_dim: 128
+    num_layers: 6
+    num_heads: 4
+    ff_dim: 128

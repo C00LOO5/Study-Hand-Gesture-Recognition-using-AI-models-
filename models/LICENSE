@@ -1,0 +1,47 @@
+HaGRIDv2-Derived Weights & Statistics License Notice
+=====================================================
+
+Scope
+-----
+The root MIT License (../LICENSE) applies to the original source code, scripts,
+tests, and documentation in this repository. It does NOT apply to the
+HaGRIDv2-derived model weights and preprocessors in this directory (`models/`):
+
+  - cnn_lstm_2_model.keras
+  - cnn_transformer_2_model.keras
+  - lstm_2_model.keras
+  - vit_model.keras
+  - label_encoder.pkl
+  - scaler.pkl
+
+nor to `../configs/dl_scaler.json`, which contains coordinate StandardScaler
+statistics fitted on the HaGRIDv2 training landmarks.
+
+Upstream License & ShareAlike Terms (Section 3(a)-(b))
+------------------------------------------------------
+To the extent these artifacts constitute Adapted Material derived from the
+HaGRIDv2 dataset, they are distributed under the same license as HaGRIDv2:
+
+  Title:   Public license with attribution and conditions reserved
+           (a reworking of Creative Commons Attribution-ShareAlike 4.0,
+           with database sui generis provisions; no NonCommercial clause)
+  License: https://github.com/hukenovs/hagrid/blob/master/license/en_us.pdf
+  CC Base: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Attribution & Changes (Section 3(a)(1))
+---------------------------------------
+- Upstream Dataset: HaGRID / HaGRIDv2 (https://github.com/hukenovs/hagrid)
+- Upstream Creators: Alexander Kapitanov, Karina Kvanchiani, Alexander Nagaev,
+  Roman Kraynov, Andrei Makhliarchuk (WACV 2024); Anton Nuzhdin, Alexander
+  Sautin (arXiv:2412.01508).
+- Indications of Changes: These files are 21-point MediaPipe hand-landmark
+  Keras 34-class classifiers, a scikit-learn LabelEncoder, a 46-feature
+  StandardScaler, and 2D landmark StandardScaler statistics trained/fitted on
+  HaGRIDv2 landmark annotations (2025 capstone weights and coordinate scaler
+  statistics).
+
+Disclaimer of Warranties (Section 5)
+------------------------------------
+THE ARTIFACTS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING WARRANTIES OF TITLE, MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE, NON-INFRINGEMENT, OR ACCURACY.

@@ -1,0 +1,47 @@
+preprocessors:
+  label_encoder: label_encoder.pkl
+  scaler: scaler.pkl
+  ml_expected_features: 46
+
+production_models:
+  lstm_2:
+    display_name: LSTM
+    filename: lstm_2_model.keras
+    input_shape: [21, 2]
+    color_bgr: [0, 255, 0]
+  vit:
+    display_name: ViT
+    filename: vit_model.keras
+    input_shape: [21, 2]
+    color_bgr: [255, 200, 0]
+  cnn_lstm_2:
+    display_name: CNN-LSTM
+    filename: cnn_lstm_2_model.keras
+    input_shape: [21, 2]
+    color_bgr: [255, 100, 0]
+  cnn_transformer_2:
+    display_name: Hybrid CNN-Transformer
+    filename: cnn_transformer_2_model.keras
+    input_shape: [21, 2]
+    color_bgr: [0, 0, 255]
+
+experimental_dl_models:
+  cnn_2:
+    display_name: CNN
+    filename: cnn_2_model.keras
+    input_shape: [21, 2]
+  "3d_cnn":
+    display_name: 3D-CNN
+    filename: 3d_cnn_model.keras
+    input_shape: [21, 2, 1, 1]
+
+legacy_ml_models:
+  svm:
+    display_name: SVM
+    filename: svm_model.pkl
+  knn:
+    display_name: KNN
+    filename: knn_model.pkl
+  xgb:
+    display_name: XGBoost
+    filename: xgb_model.pkl
