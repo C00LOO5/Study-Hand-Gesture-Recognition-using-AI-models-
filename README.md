@@ -42,7 +42,7 @@ flowchart LR
 
 ## Original Experimental Results
 
-The table below reports the capstone evaluation recorded in [`results/historical/results.txt`](results/historical/results.txt) on a 20% stratified split of `test.json` (`n = 30,205` samples out of `151,022` test records across 34 classes, using per-coordinate `StandardScaler` normalization):
+The table below reports the capstone evaluation recorded in [`results/historical/results.txt`](results/historical/results.txt) and [`notebooks/original_training_eval.ipynb`](notebooks/original_training_eval.ipynb) (Cells 10–15) on a 20% stratified split of `test.json` (`n = 30,205` samples out of `151,022` test records across 34 classes, using per-coordinate `StandardScaler` normalization):
 
 | Model | Accuracy | Precision | Recall | F1-Score | Eval Time (s) |
 |---|---:|---:|---:|---:|---:|
@@ -50,9 +50,15 @@ The table below reports the capstone evaluation recorded in [`results/historical
 | LSTM (`lstm_2`) | 96.20% | 96.75% | 96.20% | 95.97% | 2.56 |
 | CNN-LSTM (`cnn_lstm_2`) | 95.66% | 95.99% | 95.66% | 95.51% | 2.70 |
 | Vision Transformer (`vit`) | 93.20% | 93.43% | 93.20% | 92.96% | 8.22 |
-| 3D-CNN (`3d_cnn`, notebook baseline) | 92.38% | 92.84% | 92.38% | 92.12% | 2.29 |
+| 3D-CNN (`3d_cnn`, notebook baseline, weights not included) | 92.38% | 92.84% | 92.38% | 92.12% | 2.29 |
 
-The saved `.keras` weights in `models/` were trained on `743,220` records from `hagrid_dl_dataset.json` and classify single-hand `(21, 2)` landmark coordinates. Detailed preprocessing, scaler, and evaluation notes are documented in [`results/README.md`](results/README.md).
+`Eval Time (s)` measures total dataset-level batch prediction time (`batch_size=32` over `n = 30,205` samples) from the original evaluation run, not per-frame latency or live webcam FPS. The `3D-CNN` row was evaluated in the original notebook as a baseline; its trained weights are not shipped in `models/`. The saved `.keras` weights in `models/` were trained on `743,220` records from `hagrid_dl_dataset.json` and classify single-hand `(21, 2)` landmark coordinates. Detailed preprocessing, scaler, and evaluation notes are documented in [`results/README.md`](results/README.md).
+
+### Original Training & Confusion Plots (`cnn_transformer_2`)
+
+![CNN-Transformer Training Curves](results/historical/plots/training_curves/CNN_T.png)
+
+![CNN-Transformer Top-5 Misclassified Confusion Matrix](results/historical/plots/confusion_matrices/CNNT.png)
 
 ---
 
@@ -69,6 +75,8 @@ cd Study-Hand-Gesture-Recognition-using-AI-models-
 uv sync
 
 # 3. Optional: configure external DATA_DIR for full HaGRID landmark files
+#    macOS / Linux / Git Bash: cp .env.example .env
+#    Windows Command Prompt:   copy .env.example .env
 cp .env.example .env
 ```
 
@@ -135,7 +143,7 @@ hand-gesture-recognition/
 │   └── original_training_eval.ipynb   # Original Kaggle training & evaluation notebook
 ├── results/
 │   ├── README.md                 # Evaluation & scaler documentation
-│   ├── historical/               # Capstone metrics (results.txt, Results.xlsx, report.txt) & plots
+│   ├── historical/               # Capstone metrics (results.txt, report.txt, metrics_summary.*) & plots
 │   └── runs/                     # Output directory for evaluate.py and benchmark.py
 ├── scripts/                      # CLI entrypoints: demo.py, evaluate.py, benchmark.py, train.py, prepare_data.py
 ├── src/gesture_recognition/      # Core package: config, preprocessing, architectures, training, evaluation, inference
@@ -150,6 +158,7 @@ hand-gesture-recognition/
 
 - **Authors:** **Kartheek Nitin Pawar** (`C00LOO5`) and **Anshuman Pati** — B.Tech. Capstone Project (2025), School of Computer Science and Engineering, **Vellore Institute of Technology (VIT), Chennai**.
 - **Faculty Guide:** **Dr. Elakiya E**, Assistant Professor, School of Computer Science and Engineering, VIT Chennai.
+- **Bibliography:** The original 2025 capstone literature references are preserved in [`docs/papers/references.bib`](docs/papers/references.bib).
 - **Dataset Attribution:** Hand landmarks and 34-class gesture labels originate from **HaGRID / HaGRIDv2** (Kapitanov et al., WACV 2024; Nuzhdin et al., 2024, [arXiv:2412.01508](https://arxiv.org/abs/2412.01508); [`hukenovs/hagrid`](https://github.com/hukenovs/hagrid)).
 - **Code & Documentation License:** Released under the [MIT License](LICENSE) (`Copyright (c) 2025 Kartheek Nitin Pawar`).
 - **Model Weights & Scaler License:** Pretrained weights in `models/` and `configs/dl_scaler.json` are excluded from the MIT License and governed by [`models/LICENSE`](models/LICENSE) under HaGRIDv2's [`Public license with attribution and conditions reserved`](https://github.com/hukenovs/hagrid/blob/master/license/en_us.pdf) (CC BY-SA 4.0-based ShareAlike terms).

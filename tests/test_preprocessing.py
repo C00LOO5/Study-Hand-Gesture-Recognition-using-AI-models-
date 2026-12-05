@@ -102,6 +102,34 @@ def test_extract_hagrid_json_dir_roundtrip(tmp_path: Path) -> None:
     assert df["label"].iloc[0] == "palm"
 
 
+def test_extract_hagrid_json_dir_skips_empty_lists_and_missing_fields(tmp_path: Path) -> None:
+    raw_dir = tmp_path / "raw_edge"
+    raw_dir.mkdir()
+    sample_ann = {
+        "img_empty_landmarks": {"hand_landmarks": [], "labels": ["no_gesture"], "bboxes": []},
+        "img_missing_landmarks": {"labels": ["no_gesture"]},
+        "img_short_landmarks": {"hand_landmarks": [[[0.1, 0.2]] * 5], "labels": [], "bboxes": []},
+        "img_valid_minimal": {
+            "hand_landmarks": [[[0.01 * i, 0.02 * i] for i in range(21)]],
+            "labels": [],
+            "bboxes": [],
+        },
+    }
+    (raw_dir / "mixed.json").write_text(json.dumps(sample_ann), encoding="utf-8")
+
+    out_csv = tmp_path / "out_edge.csv"
+    out_json = tmp_path / "out_edge.json"
+    ml_count, dl_count = extract_hagrid_json_dir(raw_dir, out_csv, out_json)
+    assert ml_count == 1
+    assert dl_count == 1
+
+    records = json.loads(out_json.read_text(encoding="utf-8"))
+    assert len(records) == 1
+    assert records[0]["image_id"] == "img_valid_minimal"
+    assert records[0]["label"] == "unknown"
+    assert records[0]["bbox"] == {"x_min": None, "y_min": None, "width": None, "height": None}
+
+
 def test_combine_and_preprocess_custom_landmarks(tmp_path: Path) -> None:
     cols = [f"x_{i}" for i in range(21)] + [f"y_{i}" for i in range(21)] + [f"z_{i}" for i in range(21)]
     rng = np.random.default_rng(7)

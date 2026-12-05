@@ -7,8 +7,8 @@ This directory separates **original capstone evaluation records** (`results/hist
 - **`results/historical/`** *(Read-only capstone records)*
   - `results.txt` — Original evaluation summary from `notebooks/original_training_eval.ipynb` Cells 10–15 (20% stratified split of `test.json`, `30,205` samples across 34 classes).
   - `report.txt` — Classification reports on `test.json` (`151,022` samples) for earlier baseline models (`cnn_model.keras`, `lstm_model.keras`, `custom_model.keras`, `enhanced_model.keras`).
-  - `Results.xlsx`, `metrics_summary.json`, `metrics_summary.csv` — Summary tables matching `results.txt`.
-  - `plots/` — Training curves, confusion matrices, and model comparison charts.
+  - `metrics_summary.json`, `metrics_summary.csv` — Structured summary tables matching `results.txt`.
+  - `plots/` — Training curves, confusion matrices, and earlier baseline comparison charts.
 
 - **`results/runs/`** *(Outputs from CLI runs)*
   - Output target for `scripts/evaluate.py --save-summary` and `scripts/benchmark.py` (e.g., `eval_*.json`, `benchmark_*.csv`).

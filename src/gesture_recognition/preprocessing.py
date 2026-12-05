@@ -116,13 +116,31 @@ def extract_hagrid_json_dir(
             annotations = json.load(f)
 
         for image_id, data in annotations.items():
-            hand_landmarks = data.get("hand_landmarks", [[]])[0]
-            if not hand_landmarks or len(hand_landmarks) != 21:
+            raw_landmarks = data.get("hand_landmarks")
+            hand_landmarks = (
+                raw_landmarks[0]
+                if isinstance(raw_landmarks, list) and raw_landmarks
+                else []
+            )
+            if not isinstance(hand_landmarks, list) or len(hand_landmarks) != 21:
                 continue
 
-            label = data.get("labels", ["unknown"])[0]
-            bbox = data.get("bboxes", [[None, None, None, None]])[0]
-            x_min, y_min, width, height = bbox if bbox else [None, None, None, None]
+            raw_labels = data.get("labels")
+            label = (
+                raw_labels[0]
+                if isinstance(raw_labels, list) and raw_labels
+                else "unknown"
+            )
+            raw_bboxes = data.get("bboxes")
+            bbox = (
+                raw_bboxes[0]
+                if isinstance(raw_bboxes, list) and raw_bboxes
+                else None
+            )
+            if isinstance(bbox, (list, tuple)) and len(bbox) == 4:
+                x_min, y_min, width, height = bbox
+            else:
+                x_min, y_min, width, height = None, None, None, None
 
             flat_features = [coord for lm in hand_landmarks for coord in lm]
             flat_features.extend([x_min, y_min, width, height, label])

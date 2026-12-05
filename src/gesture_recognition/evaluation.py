@@ -42,9 +42,9 @@ def compute_classification_metrics(
 ) -> dict[str, Any]:
     """Compute weighted classification metrics, confusion matrix, and top misclassifications."""
     accuracy = float(accuracy_score(y_true, y_pred))
-    precision = float(precision_score(y_true, y_pred, average="weighted", zero_division=1))
-    recall = float(recall_score(y_true, y_pred, average="weighted", zero_division=1))
-    f1 = float(f1_score(y_true, y_pred, average="weighted", zero_division=1))
+    precision = float(precision_score(y_true, y_pred, average="weighted", zero_division=0))
+    recall = float(recall_score(y_true, y_pred, average="weighted", zero_division=0))
+    f1 = float(f1_score(y_true, y_pred, average="weighted", zero_division=0))
 
     cm = confusion_matrix(y_true, y_pred)
     support = np.sum(cm, axis=1)
@@ -178,6 +178,11 @@ def evaluate_dl_models(
     eval_cfg = train_cfg["evaluation"]
     batch_size = eval_cfg["batch_size"]
     top_n = eval_cfg["top_n_misclassified"]
+    if use_sample:
+        print(
+            "Note: Evaluating on synthetic sample fixtures (data/sample/) to verify "
+            "pipeline functionality rather than trained-model accuracy."
+        )
     rows: list[dict[str, Any]] = []
 
     for key, spec in models_cfg["production_models"].items():
@@ -263,6 +268,11 @@ def evaluate_legacy_ml_models(use_sample: bool = False) -> list[dict[str, Any]]:
     x_scaled = scaler.transform(x_df)
     y_true = label_encoder.transform(raw_labels)
 
+    if use_sample:
+        print(
+            "Note: Evaluating on synthetic sample fixtures (data/sample/) to verify "
+            "pipeline functionality rather than trained-model accuracy."
+        )
     rows: list[dict[str, Any]] = []
     for key, spec in models_cfg["legacy_ml_models"].items():
         model = joblib.load(resolve_model_path(spec["filename"], include_legacy=True))

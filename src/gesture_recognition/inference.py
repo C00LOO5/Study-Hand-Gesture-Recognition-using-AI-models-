@@ -117,6 +117,11 @@ def run_webcam_demo(
     color_map = {name: color for name, _, color in predictor.models.values()}
 
     try:
+        if not cap.isOpened():
+            raise RuntimeError(
+                f"Unable to open webcam at camera index {camera_index}. "
+                "Verify that a camera is connected and accessible."
+            )
         while cap.isOpened():
             ret, frame = cap.read()
             if not ret:

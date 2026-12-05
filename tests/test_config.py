@@ -1,5 +1,7 @@
 """Tests for configuration loading, historical artifacts, and notebook preservation."""
 
+import hashlib
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -69,12 +71,22 @@ def test_original_notebook_preserved_verbatim_from_head() -> None:
     repo = get_repo_root()
     nb_path = repo / "notebooks" / "original_training_eval.ipynb"
     assert nb_path.is_file()
-    historical_hash = subprocess.check_output(
-        ["git", "-C", str(repo), "rev-parse", f"{ORIGINAL_NOTEBOOK_COMMIT}:training_eval.ipynb"],
-        text=True,
-    ).strip()
-    disk_hash = subprocess.check_output(
-        ["git", "-C", str(repo), "hash-object", str(nb_path)], text=True
-    ).strip()
-    assert historical_hash == ORIGINAL_NOTEBOOK_BLOB_SHA1
-    assert disk_hash == historical_hash
+
+    # Git stores blobs with LF line endings, whereas Windows checkouts may use CRLF.
+    normalized = nb_path.read_bytes().replace(b"\r\n", b"\n")
+    blob_header = f"blob {len(normalized)}\0".encode("ascii")
+    disk_sha1 = hashlib.sha1(blob_header + normalized).hexdigest()
+    assert disk_sha1 == ORIGINAL_NOTEBOOK_BLOB_SHA1
+
+    if (repo / ".git").exists() and shutil.which("git"):
+        historical_hash = subprocess.check_output(
+            [
+                "git",
+                "-C",
+                str(repo),
+                "rev-parse",
+                f"{ORIGINAL_NOTEBOOK_COMMIT}:training_eval.ipynb",
+            ],
+            text=True,
+        ).strip()
+        assert historical_hash == ORIGINAL_NOTEBOOK_BLOB_SHA1

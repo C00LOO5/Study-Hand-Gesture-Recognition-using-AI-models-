@@ -141,3 +141,47 @@ def test_run_webcam_demo_handles_missing_one_two_hands_and_clean_shutdown(
     for txt in state["texts"]:
         assert txt.startswith("Hybrid CNN-Transformer: ")
         assert txt.split(": ", 1)[1] in valid_labels
+
+
+def test_run_webcam_demo_raises_clear_error_when_camera_unavailable(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Verify webcam demo raises RuntimeError and cleans up if camera cannot be opened."""
+    import sys
+    from gesture_recognition.inference import run_webcam_demo
+
+    state = {"released": False, "closed": False, "destroyed": False}
+
+    class ClosedCap:
+        def isOpened(self) -> bool:
+            return False
+
+        def release(self) -> None:
+            state["released"] = True
+
+    class FakeHands:
+        def __init__(self, **kwargs):
+            pass
+
+        def close(self) -> None:
+            state["closed"] = True
+
+    fake_cv2 = SimpleNamespace(
+        VideoCapture=lambda idx: ClosedCap(),
+        destroyAllWindows=lambda: state.__setitem__("destroyed", True),
+    )
+    fake_mp = SimpleNamespace(
+        solutions=SimpleNamespace(
+            hands=SimpleNamespace(Hands=FakeHands, HAND_CONNECTIONS=[]),
+            drawing_utils=SimpleNamespace(draw_landmarks=lambda *args: None),
+        )
+    )
+    monkeypatch.setitem(sys.modules, "cv2", fake_cv2)
+    monkeypatch.setitem(sys.modules, "mediapipe", fake_mp)
+
+    with pytest.raises(RuntimeError, match="Unable to open webcam at camera index 0"):
+        run_webcam_demo(camera_index=0, model_keys=["cnn_transformer_2"])
+
+    assert state["released"] is True
+    assert state["closed"] is True
+    assert state["destroyed"] is True

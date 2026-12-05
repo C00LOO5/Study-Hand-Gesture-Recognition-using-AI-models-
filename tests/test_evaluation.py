@@ -5,6 +5,7 @@ from pathlib import Path
 
 import joblib
 import numpy as np
+from sklearn.metrics import classification_report
 
 from gesture_recognition.config import load_dl_scaler_config, resolve_dataset_path, resolve_model_path
 from gesture_recognition.evaluation import compute_classification_metrics, evaluate_dl_models
@@ -21,6 +22,19 @@ def test_compute_classification_metrics() -> None:
     assert metrics["confusion_matrix"].shape == (3, 3)
     assert len(metrics["top_misclassified"]) == 2
     assert metrics["top_misclassified"]["total_misclassified"].sum() == 2
+
+
+def test_compute_classification_metrics_zero_division_matches_report() -> None:
+    y_true = np.array([0, 0, 1, 1, 2, 2])
+    y_pred = np.array([0, 0, 0, 0, 0, 0])
+
+    metrics = compute_classification_metrics(y_true, y_pred, top_n=3)
+    report = classification_report(y_true, y_pred, output_dict=True, zero_division=0)
+
+    assert abs(metrics["accuracy"] - report["accuracy"]) < 1e-9
+    assert abs(metrics["precision"] - report["weighted avg"]["precision"]) < 1e-9
+    assert abs(metrics["recall"] - report["weighted avg"]["recall"]) < 1e-9
+    assert abs(metrics["f1_score"] - report["weighted avg"]["f1-score"]) < 1e-9
 
 
 def test_sample_datasets_match_production_encoder_and_46_feature_scaler() -> None:
